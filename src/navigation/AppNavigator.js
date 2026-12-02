@@ -17,8 +17,9 @@ function MainTabs() {
       headerShown: false,
       tabBarActiveTintColor: colors.blue,
       tabBarInactiveTintColor: colors.muted,
-      tabBarStyle: { backgroundColor: colors.white, height: 66, paddingTop: 8, paddingBottom: 8,
-        borderTopColor: colors.border },
+    tabBarStyle: {
+      backgroundColor: colors.white,
+      borderTopColor: colors.border,},
       tabBarLabelStyle: { fontSize: 11, fontWeight: '800' },
     }}>
       <Tab.Screen name="Search" component={SearchScreen}
