@@ -35,17 +35,19 @@ Paket kurulumu sonrası Expo Go ile QR kodu tarayın veya Android emülatöründ
 
 **Anahtar:** `city.id`. **Kaydetme:** `AsyncStorage` anahtarı `@bsm447:g231210079:saved-cities`. Başlangıçta `İstanbul` önerileri canlı API'den yüklenir; arama metni boşsa başlangıç önerileri gösterilir.
 
-## Ekran görüntüleri (teslimden önce eklenecek)
+## Ekran görüntüleri (sonra ekle)
 
-Gerçek cihaz/emülatör ile elde edildiğinde `docs/screenshots/` klasörüne ekleyin ve bağlantıları güncelleyin:
 
-- [ ] Şehirler ekranı — `docs/screenshots/sehirler.png`
-- [ ] Detay ekranı — `docs/screenshots/detay.png`
-- [ ] Kaydedilenler ekranı — `docs/screenshots/kaydedilenler.png`
 
-## APK bağlantısı (teslimden önce eklenecek)
+- [ ] Şehirler ekranı — [`docs/screenshots/sehirler.png`](https://drive.google.com/file/d/1_Iu7rv8QV48xjhVreTLSR42MKVFDWIY-/view?usp=sharing)
+- [ ] Detay ekranı — [`docs/screenshots/detay.png`](https://drive.google.com/file/d/1J9lkmp2EA93SXPyGElirEu74mTWogHsg/view?usp=sharing)
+- [ ] Kaydedilenler ekranı — [`docs/screenshots/kaydedilenler.png`](https://drive.google.com/file/d/15jP5_ac0x2CtNKmh48DsP9E2HdGv4Win/view?usp=sharing)
 
-Henüz üretilmedi. EAS hesabı açtıktan sonra:
+## APK bağlantısı(sonra ekle)
+
+Rüzgâr Atlası uygulamasının Android kurulum dosyası:
+
+[APK Dosyasını İndir](https://drive.google.com/file/d/1WXQqFMH5t9xUKhYB74HL7PFfDxzgWZrJ/view?usp=sharing)
 
 ```bash
 npx eas-cli login
