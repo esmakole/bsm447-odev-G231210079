@@ -42,18 +42,12 @@ Paket kurulumu sonrası Expo Go ile QR kodu tarayın veya Android emülatöründ
 - [Kaydedilenler Ekranını Görüntüle](https://drive.google.com/file/d/15jP5_ac0x2CtNKmh48DsP9E2HdGv4Win/view?usp=sharing)
 
 
-## APK bağlantısı(sonra ekle)
+## Android APK
 
-Rüzgâr Atlası uygulamasının Android kurulum dosyası:
+Rüzgâr Atlası uygulamasının Android cihazlara kurulabilen APK dosyası aşağıdaki bağlantıdan indirilebilir.
 
-[APK Dosyasını İndir]([https://drive.google.com/file/d/1WXQqFMH5t9xUKhYB74HL7PFfDxzgWZrJ/view?usp=sharing](https://drive.google.com/file/d/1dkHKtNeE1iyNBCxfPmHYrGMjJMVzSADp/view?usp=sharing))
+[APK Dosyasını İndir](https://drive.google.com/file/d/1dkHKtNeE1iyNBCxfPmHYrGMjJMVzSADp/view?usp=sharing)
 
-```bash
-npx eas-cli login
-npx eas-cli build -p android --profile preview
-```
-
-Build tamamlanınca verilen **gerçek APK bağlantısını** buraya ekleyin. APK'yı Android telefona veya emülatöre kurup test edin.
 
 ## 1 dakikalık ekran kaydı bağlantısı (teslimden önce eklenecek)
 
