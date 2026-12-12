@@ -37,11 +37,10 @@ Paket kurulumu sonrası Expo Go ile QR kodu tarayın veya Android emülatöründ
 
 ## Ekran görüntüleri (sonra ekle)
 
+- [Şehirler Ekranını Görüntüle](https://drive.google.com/file/d/1_Iu7rv8QV48xjhVreTLSR42MKVFDWIY-/view?usp=sharing)
+- [Detay Ekranını Görüntüle](https://drive.google.com/file/d/1J9lkmp2EA93SXPyGElirEu74mTWogHsg/view?usp=sharing)
+- [Kaydedilenler Ekranını Görüntüle](https://drive.google.com/file/d/15jP5_ac0x2CtNKmh48DsP9E2HdGv4Win/view?usp=sharing)
 
-
-- [ ] Şehirler ekranı — [`docs/screenshots/sehirler.png`](https://drive.google.com/file/d/1_Iu7rv8QV48xjhVreTLSR42MKVFDWIY-/view?usp=sharing)
-- [ ] Detay ekranı — [`docs/screenshots/detay.png`](https://drive.google.com/file/d/1J9lkmp2EA93SXPyGElirEu74mTWogHsg/view?usp=sharing)
-- [ ] Kaydedilenler ekranı — [`docs/screenshots/kaydedilenler.png`](https://drive.google.com/file/d/15jP5_ac0x2CtNKmh48DsP9E2HdGv4Win/view?usp=sharing)
 
 ## APK bağlantısı(sonra ekle)
 
@@ -58,7 +57,9 @@ Build tamamlanınca verilen **gerçek APK bağlantısını** buraya ekleyin. APK
 
 ## 1 dakikalık ekran kaydı bağlantısı (teslimden önce eklenecek)
 
-Henüz kaydedilmedi. Şehir arama → Detay → Kaydet → Kaydedilenler → uygulamayı kapat/aç akışını içeren gerçek videonun bağlantısı buraya eklenecek.
+Rüzgâr Atlası uygulamasının Şehirler, Detay ve Kaydedilenler ekranlarını gösteren, bir dakikadan kısa ekran kaydı:
+
+[Uygulama Videosunu İzle](https://drive.google.com/file/d/1WXQqFMH5t9xUKhYB74HL7PFfDxzgWZrJ/view?usp=sharing)
 
 ## Sunum kontrolü
 
