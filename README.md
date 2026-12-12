@@ -46,7 +46,7 @@ Paket kurulumu sonrası Expo Go ile QR kodu tarayın veya Android emülatöründ
 
 Rüzgâr Atlası uygulamasının Android kurulum dosyası:
 
-[APK Dosyasını İndir](https://drive.google.com/file/d/1WXQqFMH5t9xUKhYB74HL7PFfDxzgWZrJ/view?usp=sharing)
+[APK Dosyasını İndir]([https://drive.google.com/file/d/1WXQqFMH5t9xUKhYB74HL7PFfDxzgWZrJ/view?usp=sharing](https://drive.google.com/file/d/1dkHKtNeE1iyNBCxfPmHYrGMjJMVzSADp/view?usp=sharing))
 
 ```bash
 npx eas-cli login
