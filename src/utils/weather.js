@@ -50,7 +50,7 @@ export function formatDay(date) {
     month: 'long',
   });
 }
-
+// Şehir kartında bölge ve ülke bilgisini gösterir.
 export function citySubtitle(city) {
   return [city.admin1, city.country].filter(Boolean).join(' · ');
 }

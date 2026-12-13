@@ -11,4 +11,7 @@ export const colors = {
   border: '#DFE9F3',
   danger: '#C94D56',
   success: '#168A72',
+   purple: '#9333EA',
+  gray: '#808080',
+  red: '#FF0000',
 };

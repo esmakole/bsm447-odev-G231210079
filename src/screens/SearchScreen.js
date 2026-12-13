@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, FlatList, Keyboard, Pressable,
-  StyleSheet, Text, TextInput, View } from 'react-native';
+import {
+  ActivityIndicator, FlatList, Keyboard, Pressable,
+  StyleSheet, Text, TextInput, View
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { searchCities } from '../api/openMeteo';
 import CityCard from '../components/CityCard';
@@ -14,11 +16,11 @@ const DEFAULT_QUERY = 'İstanbul';
 export default function SearchScreen({ navigation }) {
   const [query, setQuery] = useState('');
   const [cities, setCities] = useState([]);
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [retryCount, setRetryCount] = useState(0);
   const { saved } = useSaved();
-
   useEffect(() => {
     const controller = new AbortController();
     // Arama boşsa şehir önerileri gelir; hepsi de canlı API yanıtıdır.
@@ -27,6 +29,7 @@ export default function SearchScreen({ navigation }) {
       setLoading(true);
       setError('');
       try {
+        {/*API'den gelen verileri alıp state'e kaydediyoruz.*/ }
         const result = await searchCities(term, controller.signal);
         if (!controller.signal.aborted) setCities(result);
       } catch (err) {
@@ -50,10 +53,15 @@ export default function SearchScreen({ navigation }) {
   }, [cities, query]);
 
   return (
-  <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}> 
+    <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
       <FlatList
+
+
         style={styles.list}
         data={visibleCities}
+        //data={sort ? [...visibleCities].sort((a,b) => a.name.localeCompare(b.name, 'tr')) : visibleCities}
+
+
         keyExtractor={(item) => String(item.id)}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={styles.content}
@@ -85,6 +93,9 @@ export default function SearchScreen({ navigation }) {
                 )}
               </View>
             </View>
+
+
+
             <View style={styles.section}>
               <View>
                 <Text style={styles.sectionTitle}>{query.trim() ? 'Arama sonuçları' : 'Önerilen şehirler'}</Text>
@@ -94,16 +105,22 @@ export default function SearchScreen({ navigation }) {
             </View>
           </View>
         }
+        //şehirleri listelerken renk değiştirme 
+        //renderItem={({ item }) => <CityCard city={item}
+
+
         renderItem={({ item }) => <CityCard city={item}
           saved={saved.some((city) => city.id === item.id)}
           onPress={() => navigation.navigate('Detail', { city: item })} />}
+
+
         ListEmptyComponent={loading
           ? <View style={styles.center}><ActivityIndicator size="large" color={colors.blue} /><Text style={styles.hint}>Yükleniyor…</Text></View>
           : error
             ? <View style={styles.center}><EmptyState symbol="!" title="Bağlantı yok" description={error} />
-                <Pressable onPress={() => setRetryCount((count) => count + 1)} style={styles.retry}>
-                  <Text style={styles.retryText}>Tekrar dene</Text>
-                </Pressable></View>
+              <Pressable onPress={() => setRetryCount((count) => count + 1)} style={styles.retry}>
+                <Text style={styles.retryText}>Tekrar dene</Text>
+              </Pressable></View>
             : <EmptyState title="Sonuç bulunamadı" description="Başka bir şehir adı deneyin." />}
         ListFooterComponent={<Text style={styles.footer}>Veri: Open-Meteo · G231210079</Text>}
       />
@@ -119,8 +136,10 @@ const styles = StyleSheet.create({
   eyebrow: { color: colors.cyan, fontSize: 10, fontWeight: '900', letterSpacing: 1.9 },
   heading: { color: colors.white, fontSize: 31, fontWeight: '900', marginTop: 9 },
   intro: { color: '#B6CBDD', lineHeight: 21, fontSize: 13, marginTop: 9, marginBottom: 21 },
-  searchRow: { flexDirection: 'row', backgroundColor: colors.white, alignItems: 'center',
-    borderRadius: 15, height: 54, paddingHorizontal: 13 },
+  searchRow: {
+    flexDirection: 'row', backgroundColor: colors.white, alignItems: 'center',
+    borderRadius: 15, height: 54, paddingHorizontal: 13
+  },
   searchIcon: { color: colors.blue, fontSize: 30, marginRight: 9, marginTop: -4 },
   input: { flex: 1, height: 54, fontSize: 15, color: colors.text },
   clearButton: { paddingHorizontal: 8, paddingVertical: 6 },

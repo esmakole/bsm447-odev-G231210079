@@ -13,9 +13,13 @@ export default function DetailScreen({ route }) {
   const { ready, isSaved, toggleSaved } = useSaved();
   const [forecast, setForecast] = useState([]);
   const [unit, setUnit] = useState('km/sa');
+  
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [retryCount, setRetryCount] = useState(0);
+    ///--------------
+
+
   const saved = isSaved(city.id);
 
   useEffect(() => {
@@ -49,22 +53,49 @@ export default function DetailScreen({ route }) {
   return (
   <SafeAreaView style={styles.safe} edges={['left', 'right', 'bottom']}>
       <FlatList
-        data={forecast}
-        keyExtractor={(item) => item.id}
-        contentContainerStyle={styles.content}
-        ListHeaderComponent={
+  data={forecast}
+  keyExtractor={(item) => item.id}
+  contentContainerStyle={styles.content}
+  ListHeaderComponent={
+    <View>
+      <View style={styles.hero}>
+        <Text style={styles.eyebrow}>7 GÜNLÜK RÜZGÂR TAHMİNİ</Text>
+        <Text style={styles.city}>{city.name}</Text>
+          
+        {/* Eski hali */}
+        {/* */}
+      
+      <Text style={styles.subtitle}>{citySubtitle(city)}</Text>
+
+        {/* Yeni hali 
+       <View style={styles.headingRow}>
+          <Text style={styles.subtitle}>Ülke</Text>
+          <Text style={styles.subtitle}>{city.country}</Text>
+        </View>
+
+        <View style={styles.headingRow}>
+          <Text style={styles.subtitle}>Enlem</Text>
+          <Text style={styles.subtitle}>{city.latitude}</Text>
+        </View>
+
+        <View style={styles.headingRow}>
+          <Text style={styles.subtitle}>Boylam</Text>
+          <Text style={styles.subtitle}>{city.longitude}</Text>
+        </View> */}
+       
+        
+
+        <View style={styles.heroBottom}>
           <View>
-            <View style={styles.hero}>
-              <Text style={styles.eyebrow}>7 GÜNLÜK RÜZGÂR TAHMİNİ</Text>
-              <Text style={styles.city}>{city.name}</Text>
-              <Text style={styles.subtitle}>{citySubtitle(city)}</Text>
-              <View style={styles.heroBottom}>
-                <View><Text style={styles.metricLabel}>Ortalama maksimum hız</Text>
-                  <Text style={styles.metric}>{loading ? '…' : averageSpeed}<Text style={styles.metricUnit}> {unit}</Text></Text>
-                </View>
-                <Text style={styles.wind}>≋</Text>
-              </View>
-            </View>
+            <Text style={styles.metricLabel}>Ortalama maksimum hız</Text>
+            <Text style={styles.metric}>
+              {loading ? '…' : averageSpeed}
+              <Text style={styles.metricUnit}> {unit}</Text>
+            </Text>
+          </View>
+          <Text style={styles.wind}>≋</Text>
+        </View>
+      </View>
             <Pressable accessibilityRole="button" disabled={!ready}
               style={[styles.saveButton, saved && styles.savedButton, !ready && styles.disabled]}
               onPress={() => toggleSaved(city)}>
