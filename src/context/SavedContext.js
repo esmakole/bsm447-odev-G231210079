@@ -43,7 +43,7 @@ export function SavedProvider({ children }) {
     if (!ready) return;
     saveNext((current) => current.some((item) => item.id === city.id)
       ? current.filter((item) => item.id !== city.id)
-      : [{ ...city, savedAt: new Date().toISOString() }, ...current]);
+      : [...current,{ ...city, savedAt: new Date().toISOString() }]);
   }, [ready, saveNext]);
 
   const isSaved = useCallback((id) => saved.some((item) => item.id === id), [saved]);
