@@ -1,70 +1,118 @@
-# Rüzgâr Atlası — BSM447 Dönem Ödevi
+# 🌬️ Rüzgâr Atlası
 
-**Öğrenci numarası:** G231210079  
-**Konu:** K12 — Hava Durumu  
-**Varyant:** c — Rüzgâr  
-**Ek kural 3:** Liste üstünde dinamik `N kayıt` ve sonuç yoksa `Sonuç bulunamadı`.
+Rüzgâr Atlası, kullanıcıların şehir bazlı arama yaparak 7 günlük rüzgâr tahminlerini inceleyebildiği ve tercih ettikleri şehirleri kaydedebildiği, React Native ve Expo ile geliştirilmiş bir mobil uygulamadır.
 
-## Özellikler
+## Proje Bilgileri
 
-- **Şehirler sekmesi:** Open-Meteo Geocoding API ile canlı şehir araması, `FlatList`, Türkçe büyük/küçük harf duyarsız arama, dinamik sonuç sayısı, boş sonuç, yükleniyor/hata/yeniden dene.
-- **Detay ekranı:** Seçilen şehir `route.params.city` aracılığıyla alınır. İkinci API'den 7 günlük **maksimum rüzgâr hızı**, **hâkim rüzgâr yönü** ve **hava kodu** alınır. Paralel günlük diziler tek nesne dizisine dönüştürülüp `FlatList` ile gösterilir. Hava kodları emojiye çevrilir.
-- **Kaydedilenler sekmesi:** Şehirler `AsyncStorage` ile kalıcı biçimde saklanır; kapanıp açılınca geri gelir, aynı detay ekranına gidilebilir; kayıt çıkarılabilir.
-- **Gezinme:** React Navigation `Bottom Tab Navigator` + üst seviye `Native Stack Navigator`.
-- **Uygulama:** Özel ad ve PNG simgesi `app.json` içinde; Android APK için `eas.json`.
+- **Ders:** BSM447 — Mobil Uygulama Geliştirme
+- **Öğrenci Numarası:** G231210079
+- **Konu:** K12 — Hava Durumu
+- **Varyant:** C — Rüzgâr
+- **Ek Kural:** 3
+- **Kalıcı Veri Yöntemi:** AsyncStorage
 
-## Başlatma (Mac / Windows)
+## Uygulama Özellikleri
 
-Node.js kurulu olmalı. Proje kökünde:
+### 1. Şehirler
 
-```bash
-npm install
-npx expo install --fix
-npx expo-doctor
-npx expo start
-```
+- Open-Meteo Geocoding API ile canlı şehir arama
+- Türkçe büyük/küçük harf duyarsız arama
+- Dinamik kayıt sayısı
+- Yüklenme, hata ve boş sonuç yönetimi
+- Yeniden deneme özelliği
 
-Paket kurulumu sonrası Expo Go ile QR kodu tarayın veya Android emülatöründe `a` tuşuna basın. Ağ sorunu olursa `npx expo start --tunnel` deneyin.
+### 2. Detay
 
-> **Not:** Bu dosya paketi, bağımlılıklar indirilmeden oluşturulmuştur; gerçek cihazda çalışması ve `expo-doctor` sonucu bilgisayarda doğrulanmalıdır. `npx expo install --fix` komutu Expo SDK sürümüne uygun native bağımlılıkları eşleştirir. Expo Go sürümü ile proje SDK'sı uyumlu olmalıdır.
+- Seçilen şehre ait 7 günlük hava tahmini
+- Günlük maksimum rüzgâr hızı
+- Hâkim rüzgâr yönü
+- Hava durumuna uygun görsel simgeler
+- Şehir kaydetme ve kayıttan çıkarma
 
-## Canlı API adresleri
+### 3. Kaydedilenler
 
-1. Şehir arama: `https://geocoding-api.open-meteo.com/v1/search?count=10&language=tr&name=Ankara`
-2. K12-c: `https://api.open-meteo.com/v1/forecast?latitude=39.93&longitude=32.86&timezone=Europe%2FIstanbul&forecast_days=7&daily=wind_speed_10m_max,wind_direction_10m_dominant,weather_code`
+- Kaydedilen şehirlerin listelenmesi
+- Uygulama kapatıldığında verilerin korunması
+- Kayıtlı şehirlerin detaylarına erişim
+- Kaydedilen şehirlerin silinmesi
 
-**Anahtar:** `city.id`. **Kaydetme:** `AsyncStorage` anahtarı `@bsm447:g231210079:saved-cities`. Başlangıçta `İstanbul` önerileri canlı API'den yüklenir; arama metni boşsa başlangıç önerileri gösterilir.
+## Ek Kural 3
 
-## Ekran görüntüleri (sonra ekle)
+Liste üzerinde güncel sonuç sayısı dinamik olarak `N kayıt` biçiminde gösterilmektedir. Arama sonucunda herhangi bir kayıt bulunamadığında `Sonuç bulunamadı` mesajı görüntülenmektedir.
+
+## Kullanılan Teknolojiler
+
+| Teknoloji | Kullanım Amacı |
+| --- | --- |
+| React Native | Mobil uygulama geliştirme |
+| Expo | Geliştirme ve derleme |
+| JavaScript | Uygulama mantığı |
+| React Navigation | Ekranlar arası geçiş |
+| AsyncStorage | Kalıcı veri saklama |
+| Open-Meteo API | Şehir ve hava tahmini verileri |
+| FlatList | Verilerin listelenmesi |
+| EAS Build | Android APK oluşturma |
+
+## Kalıcı Veri Yönetimi
+
+Kullanıcının kaydettiği şehirler AsyncStorage kullanılarak cihazda saklanmaktadır. Uygulama yeniden başlatıldığında kayıtlı şehirler otomatik olarak yüklenmektedir.
+
+- **Benzersiz şehir anahtarı:** `city.id`
+- **Depolama anahtarı:** `@bsm447:g231210079:saved-cities`
+
+## Kullanılan API'ler
+
+Uygulamada şehir bilgileri ve meteorolojik tahminler için Open-Meteo servisleri kullanılmaktadır.
+
+- [Şehir Arama API — Geocoding](https://geocoding-api.open-meteo.com/v1/search?count=10&language=tr&name=Ankara)
+- [7 Günlük Rüzgâr Tahmini API — Forecast](https://api.open-meteo.com/v1/forecast?latitude=39.93&longitude=32.86&timezone=Europe%2FIstanbul&forecast_days=7&daily=wind_speed_10m_max,wind_direction_10m_dominant,weather_code)
+
+### Kullanılan Tahmin Parametreleri
+
+| Parametre | Açıklama |
+| --- | --- |
+| `wind_speed_10m_max` | Günlük maksimum rüzgâr hızı |
+| `wind_direction_10m_dominant` | Hâkim rüzgâr yönü |
+| `weather_code` | Hava durumu kodu |
+
+## 📱 Ekran Görüntüleri
 
 - [Şehirler Ekranını Görüntüle](https://drive.google.com/file/d/1_Iu7rv8QV48xjhVreTLSR42MKVFDWIY-/view?usp=sharing)
 - [Detay Ekranını Görüntüle](https://drive.google.com/file/d/1J9lkmp2EA93SXPyGElirEu74mTWogHsg/view?usp=sharing)
 - [Kaydedilenler Ekranını Görüntüle](https://drive.google.com/file/d/15jP5_ac0x2CtNKmh48DsP9E2HdGv4Win/view?usp=sharing)
 
+## 📥 Android APK
 
-## Android APK
+Uygulamanın Android cihazlara kurulabilir APK dosyasına aşağıdaki bağlantıdan ulaşabilirsiniz.
 
-Rüzgâr Atlası uygulamasının Android cihazlara kurulabilen APK dosyası aşağıdaki bağlantıdan indirilebilir.
+**[APK Dosyasını İndir](https://drive.google.com/file/d/1dkHKtNeE1iyNBCxfPmHYrGMjJMVzSADp/view?usp=sharing)**
 
-[APK Dosyasını İndir](https://drive.google.com/file/d/1dkHKtNeE1iyNBCxfPmHYrGMjJMVzSADp/view?usp=sharing)
+## 🎥 Uygulama Tanıtım Videosu
 
+Uygulamanın üç ekranını ve temel işlevlerini gösteren bir dakikadan kısa ekran kaydına aşağıdaki bağlantıdan ulaşabilirsiniz.
 
-## 1 dakikalık ekran kaydı bağlantısı (teslimden önce eklenecek)
+**[Uygulama Videosunu İzle](https://drive.google.com/file/d/1WXQqFMH5t9xUKhYB74HL7PFfDxzgWZrJ/view?usp=sharing)**
 
-Rüzgâr Atlası uygulamasının Şehirler, Detay ve Kaydedilenler ekranlarını gösteren, bir dakikadan kısa ekran kaydı:
+## Kurulum ve Çalıştırma
 
-[Uygulama Videosunu İzle](https://drive.google.com/file/d/1WXQqFMH5t9xUKhYB74HL7PFfDxzgWZrJ/view?usp=sharing)
+Projenin çalıştırılabilmesi için Node.js ve npm kurulu olmalıdır.
 
-## Sunum kontrolü
+### Bağımlılıkların yüklenmesi
 
-17 Aralık 2026; tam randevu saati OBİS'te. VS Code açık, proje `npx expo start` ile çalışır, cihaz aynı ağdadır. PDF Ek 3'teki 30 görevden biri 2,5 dakikada canlı yapılacak. Bu projedeki kodu öğrenmek için `docs/sunum-kilavuzu.md` belgesini inceleyin.
+```bash
+npm install
+```
 
-## GitHub
+### Uygulamanın başlatılması
 
-Depo adı: `bsm447-odev-G231210079` (public). Commit'ler en az 10 **farklı gerçek günde**, anlamlı mesajlarla atılmalıdır. `node_modules` ve `.expo` repoya girmez. Plan: `docs/commit-plani.md`.
+```bash
+npx expo start
+```
 
-## Teslim
+Uygulama başlatıldıktan sonra Expo Go üzerinden QR kod taranarak veya Android emülatöründe `a` tuşuna basılarak çalıştırılabilir.
 
-15 Aralık 2026 23.59'a kadar OBİS'e `G231210079_BSM447.zip` yüklenecek. ZIP içine `node_modules` ve `.expo` konmaz.
+---
 
-> Veri sağlayıcı: [Open-Meteo](https://open-meteo.com/). Tahminler meteorolojik model çıktılarıdır, gerçek zamanlı ölçüm değildir.
+**Veri Sağlayıcı:** [Open-Meteo](https://open-meteo.com/)
+
+Tahminler meteorolojik model çıktılarına dayanmaktadır.
